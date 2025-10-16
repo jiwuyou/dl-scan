@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scan_sequence.puml 可视化</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+        background: #f7f7f7;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .small {
+        color: #888;
+        font-size: 12px;
+      }
+      #status {
+        margin: 8px 0 16px;
+        color: #555;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        background: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 1px 2px rgba(0,0,0,.05);
+      }
+      details {
+        margin-top: 16px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 12px;
+        overflow: auto;
+        max-height: 50vh;
+      }
+      a.button {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        text-decoration: none;
+        color: inherit;
+        background: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>scan_sequence.puml 可视化</h1>
+        <span class="small">使用 PlantUML 公共服务器实时渲染</span>
+      </div>
+      <div id="status">加载中...</div>
+      <div style="margin-bottom: 12px;">
+        <a class="button" href="./scan_sequence.puml" target="_blank">查看原始 puml 文件</a>
+      </div>
+      <img id="diagram" alt="PlantUML Diagram" />
+
+      <details>
+        <summary>查看 PlantUML 源码</summary>
+        <pre id="source"></pre>
+      </details>
+    </div>
+
+    <!-- 仅用于编码文本为 PlantUML 服务器 URL 的 JS 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/plantuml-encoder/lib/plantuml-encoder.min.js"></script>
+    <script>
+      (async function () {
+        const statusEl = document.getElementById('status');
+        const imgEl = document.getElementById('diagram');
+        const sourceEl = document.getElementById('source');
+
+        try {
+          const res = await fetch('./scan_sequence.puml');
+          if (!res.ok) throw new Error('无法读取 scan_sequence.puml：' + res.status);
+          const text = await res.text();
+
+          // 显示源码
+          sourceEl.textContent = text;
+
+          // 编码并构建 PlantUML 服务器的 SVG URL
+          const encoded = plantumlEncoder.encode(text);
+          const urlSvg = 'https://www.plantuml.com/plantuml/svg/' + encoded;
+
+          imgEl.src = urlSvg;
+          imgEl.onload = () => {
+            statusEl.textContent = '渲染完成';
+          };
+          imgEl.onerror = () => {
+            statusEl.textContent = '渲染失败，可能网络不可用或服务器暂时不可达';
+          };
+        } catch (e) {
+          statusEl.textContent = '加载失败：' + e.message;
+        }
+      })();
+    </script>
+  </body>
+</html>

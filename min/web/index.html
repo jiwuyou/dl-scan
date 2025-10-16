@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>扫描 MVP</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; }
+      h1 { font-size: 20px; }
+      label { display: inline-block; width: 140px; }
+      input, select { width: 240px; padding: 6px; margin: 6px 0; }
+      button { padding: 8px 14px; margin: 8px 0; }
+      table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+      th, td { border: 1px solid #ddd; padding: 8px; font-size: 14px; }
+      th { background: #f7f7f7; }
+      .status-PENDING { color: #555; }
+      .status-ASSIGNED, .status-RUNNING { color: #2979ff; }
+      .status-SUCCEEDED { color: #2e7d32; }
+      .status-FAILED { color: #d32f2f; }
+      .small { font-size: 12px; color: #555; }
+    </style>
+  </head>
+  <body>
+    <h1>网页发起扫描 → Agent 执行 → 结果下载</h1>
+
+    <div>
+      <div>
+        <label>Scanner Host</label>
+        <input id="scanner_host" placeholder="HP30138B532153.local" />
+      </div>
+      <div>
+        <label>DPI</label>
+        <input id="dpi" type="number" value="300" />
+      </div>
+      <div>
+        <label>Mode</label>
+        <select id="mode">
+          <option>Color</option>
+          <option>Grayscale</option>
+          <option>Binary</option>
+        </select>
+      </div>
+      <div>
+        <label>Format</label>
+        <select id="fmt">
+          <option>pdf</option>
+          <option>jpg</option>
+          <option>png</option>
+        </select>
+      </div>
+      <div>
+        <label>Filename</label>
+        <input id="filename" placeholder="scan.pdf" />
+      </div>
+      <div>
+        <button id="startBtn">开始扫描</button>
+        <span id="createMsg" class="small"></span>
+      </div>
+    </div>
+
+    <h2>最近任务</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>状态</th>
+          <th>创建时间</th>
+          <th>下载</th>
+        </tr>
+      </thead>
+      <tbody id="jobsTbody"></tbody>
+    </table>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
